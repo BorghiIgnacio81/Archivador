@@ -1,0 +1,11 @@
+/* estilos específicos para /categorias/ y /categorias/nueva/ */
+.categoria-list { list-style: none; margin: 0; padding: 0; }
+.categoria-list li { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #eee; }
+.categoria-list .actions a { margin-left: 8px; text-decoration: none; color: #2c3e50; padding: 6px 10px; border-radius: 4px; background: #f0f6f8; }
+.categoria-list .actions a:hover { background: #e6f0f3; }
+
+.form-row { margin-bottom: 12px; }
+.form-row label { display: block; font-weight: 600; margin-bottom: 6px; }
+.form-row input[type="text"], .form-row textarea, .form-row select {
+    width: 100%; padding: 10px 12px; border: 1px solid #d6dbe0; border-radius: 6px; box-sizing: border-box; background: #fff;
+}

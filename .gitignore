@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+*.pytest_cache/
+
+# Virtualenv
+venv/
+env/
+.venv/
+venv.bak/
+
+# Django / local files
+db.sqlite3
+media/
+*.log
+*.pot
+*.pyc
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / env
+.env
+local_settings.py
+
+# Local bundles / backups
+mingit/
+mingit.zip
+SagradA F/

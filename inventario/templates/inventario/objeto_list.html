@@ -1,0 +1,49 @@
+{% extends 'inventario/base.html' %}
+
+{% block title %}Objetos - Archivador{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1>Objetos</h1>
+    <a href="{% url 'objeto_create' %}" class="btn btn-primary">Crear Objeto</a>
+</div>
+
+<div class="content-body">
+    {% if objetos %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Dueño</th>
+                    <th>Ubicación</th>
+                    <th>Estado</th>
+                    <th>Valor Estimado</th>
+                    <th>Fecha Registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for objeto in objetos %}
+                <tr>
+                    <td><a href="{% url 'objeto_detail' objeto.pk %}">{{ objeto.nombre }}</a></td>
+                    <td>{{ objeto.categoria|default:"-" }}</td>
+                    <td>{{ objeto.dueno|default:"-" }}</td>
+                    <td>{{ objeto.ubicacion|default:"-" }}</td>
+                    <td>{{ objeto.get_estado_display }}</td>
+                    <td>${{ objeto.valor_estimado|default:"-" }}</td>
+                    <td>{{ objeto.fecha_registro|date:"d/m/Y" }}</td>
+                    <td>
+                        <a href="{% url 'objeto_detail' objeto.pk %}" class="btn btn-sm btn-info">Ver</a>
+                        <a href="{% url 'objeto_update' objeto.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                        <a href="{% url 'objeto_delete' objeto.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay objetos registrados. <a href="{% url 'objeto_create' %}">Crear el primero</a></p>
+    {% endif %}
+</div>
+{% endblock %}

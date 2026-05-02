@@ -1,0 +1,95 @@
+{% extends 'inventario/base.html' %}
+
+{% block title %}{{ objeto.nombre }} - Archivador{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1>{{ objeto.nombre }}</h1>
+    <div class="header-actions">
+        <a href="{% url 'objeto_list' %}" class="btn btn-secondary">Volver a la lista</a>
+        <a href="{% url 'objeto_update' objeto.pk %}" class="btn btn-warning">Editar</a>
+        <a href="{% url 'objeto_delete' objeto.pk %}" class="btn btn-danger">Eliminar</a>
+    </div>
+</div>
+
+<div class="content-body">
+    <div class="detail-card">
+        <div class="detail-row">
+            <label>Nombre:</label>
+            <span>{{ objeto.nombre }}</span>
+        </div>
+
+        <div class="detail-row">
+            <label>Descripción:</label>
+            <span>{{ objeto.descripcion|default:"Sin descripción" }}</span>
+        </div>
+
+        <div class="detail-row">
+            <label>Categoría:</label>
+            <span>
+                {% if objeto.categoria %}
+                    <a href="{% url 'categoria_detail' objeto.categoria.pk %}">{{ objeto.categoria }}</a>
+                {% else %}
+                    Sin categoría asignada
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <label>Materiales:</label>
+            <span>
+                {% if objeto.materiales.all %}
+                    {% for material in objeto.materiales.all %}
+                        <a href="{% url 'material_detail' material.pk %}">{{ material }}</a>{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                {% else %}
+                    Sin materiales asignados
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <label>Dueño:</label>
+            <span>
+                {% if objeto.dueno %}
+                    <a href="{% url 'dueno_detail' objeto.dueno.pk %}">{{ objeto.dueno }}</a>
+                {% else %}
+                    Sin dueño asignado
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <label>Ubicación:</label>
+            <span>
+                {% if objeto.ubicacion %}
+                    <a href="{% url 'ubicacion_detail' objeto.ubicacion.pk %}">{{ objeto.ubicacion }}</a>
+                {% else %}
+                    Sin ubicación asignada
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <label>Estado:</label>
+            <span>{{ objeto.get_estado_display }}</span>
+        </div>
+
+        <div class="detail-row">
+            <label>Valor Estimado:</label>
+            <span>
+                {% if objeto.valor_estimado %}
+                    ${{ objeto.valor_estimado }}
+                {% else %}
+                    No especificado
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <label>Fecha de Registro:</label>
+            <span>{{ objeto.fecha_registro|date:"d/m/Y H:i" }}</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

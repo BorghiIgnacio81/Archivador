@@ -1,0 +1,68 @@
+/* estilos para la página de materiales */
+.material-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.material-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.material-list .nombre {
+  flex: 1;
+  margin-right: 12px;
+  font-weight: 500;
+}
+
+/* Contenedor de acciones: columna (una debajo de otra) */
+.material-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: 12px;
+}
+
+/* Estilo de los botones/enlaces de acción */
+.material-actions a {
+  display: block;
+  padding: 6px 10px;
+  background: #f5f5f5;
+  color: #222;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-align: center;
+  min-width: 88px;
+}
+
+/* Diferenciar acciones */
+.material-actions a.action-edit { background: #e7f5e6; color: #064; }
+.material-actions a.action-delete { background: #fdecea; color: #a00; }
+
+/* Hover */
+.material-actions a:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+  text-decoration: none;
+}
+
+/* Responsive: en pantallas pequeñas poner acciones al lado (fila) y lista apilada */
+@media (max-width: 600px) {
+  .material-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .material-actions {
+    margin-left: 0;
+    margin-top: 8px;
+    flex-direction: row;
+    gap: 8px;
+  }
+  .material-actions a {
+    min-width: unset;
+  }
+}

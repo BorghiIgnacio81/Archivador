@@ -1,0 +1,32 @@
+{% extends 'inventario/base.html' %}
+{% load static %}
+
+{% block title %}Materiales{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventario/css/categorias.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="card form-card">
+    <h1>Materiales</h1>
+    <a class="button inline" href="{% url 'material_create' %}">Nuevo material</a>
+  </div>
+
+  <div class="card">
+    <ul class="categoria-list">
+      {% for m in materiales %}
+        <li>
+          <div>
+            <strong>{{ m.nombre }}</strong>
+          </div>
+          <div class="actions">
+            <a class="button secondary" href="{% url 'material_update' m.pk %}">Editar</a>
+            <a class="button secondary" href="{% url 'material_delete' m.pk %}">Eliminar</a>
+          </div>
+        </li>
+      {% empty %}
+        <li>No hay materiales.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

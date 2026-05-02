@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Archivador - Inicio</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f4; }
+        .sidebar { width: 220px; background: #2c3e50; color: #fff; height: 100vh; position: fixed; left: 0; top: 0; padding-top: 30px; }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; font-size: 1.4em; font-weight: normal; }
+        .sidebar ul { list-style: none; padding: 0; }
+        .sidebar ul li { padding: 15px 30px; border-bottom: 1px solid #34495e; }
+        .sidebar ul li a { color: #fff; text-decoration: none; display: block; }
+        .sidebar ul li a:hover { background: #34495e; }
+        .main-content { margin-left: 220px; padding: 40px; }
+        .main-content h1 { color: #2c3e50; margin-bottom: 10px; }
+        .main-content p { color: #555; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Archivador</h2>
+        <ul>
+            <li><a href="{% url 'inicio' %}">Inicio</a></li>
+            <li><a href="{% url 'ubicacion_list' %}">Ubicaciones</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <h1>Bienvenido a Archivador</h1>
+        <p>Organiza tus objetos para la mudanza de forma sencilla y ordenada.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends 'inventario/base.html' %}
+{% load static %}
+
+{% block title %}Dueños{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventario/css/categorias.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="card form-card">
+    <h1>Dueños</h1>
+    <a class="button inline" href="{% url 'dueno_create' %}">Nuevo dueño</a>
+  </div>
+
+  <div class="card">
+    <ul class="categoria-list">
+      {% for d in duenos %}
+        <li>
+          <div>
+            <strong>{{ d.nombre }}</strong>
+            {% if d.identificacion %}<br><small>ID: {{ d.identificacion }}</small>{% endif %}
+          </div>
+          <div class="actions">
+            <a class="button secondary" href="{% url 'dueno_update' d.pk %}">Editar</a>
+            <a class="button secondary" href="{% url 'dueno_delete' d.pk %}">Eliminar</a>
+          </div>
+        </li>
+      {% empty %}
+        <li>No hay dueños.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

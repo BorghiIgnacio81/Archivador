@@ -1,0 +1,19 @@
+{% extends 'inventario/base.html' %}
+{% load static %}
+
+{% block title %}Detalle Material{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventario/css/categorias.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>{{ material.nombre }}</h1>
+    <p>ID: {{ material.pk }}</p>
+    <p>
+      <a class="button secondary" href="{% url 'material_update' material.pk %}">Editar</a>
+      <a class="button secondary" href="{% url 'material_delete' material.pk %}">Eliminar</a>
+      <a class="button" href="{% url 'material_list' %}">Volver a la lista</a>
+    </p>
+  </div>
+{% endblock %}

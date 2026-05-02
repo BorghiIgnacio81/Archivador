@@ -1,0 +1,10 @@
+{% extends 'inventario/base.html' %}
+{% block title %}Borrar Material{% endblock %}
+{% block content %}
+<h1>Confirmar borrado</h1>
+<p>¿Borrar "{{ object.nombre }}"?</p>
+<form method="post">{% csrf_token %}
+  <button type="submit">Sí, borrar</button>
+  <a href="{% url 'material_list' %}">Cancelar</a>
+</form>
+{% endblock %}

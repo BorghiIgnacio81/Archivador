@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{% static 'inventario/css/inicio.css' %}">
+</head>
+<body>
+  <div class="main-content">
+    <h1>{{ title }}</h1>
+    <form method="post">
+      {% csrf_token %}
+      <p>
+        {{ form.categoria.label_tag }}<br>
+        {{ form.categoria }}
+      </p>
+      <button type="submit">{{ submit_label }}</button>
+      <a href="{% url 'categoria_list' %}">Volver</a>
+    </form>
+  </div>
+</body>
+</html>

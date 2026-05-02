@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Archivador{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'inventario/css/base.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Archivador</h2>
+    <ul>
+      <li><a href="{% url 'inicio' %}">Inicio</a></li>
+      <li><a href="{% url 'material_list' %}">Materiales</a></li>
+      <li><a href="{% url 'categoria_list' %}">Categorías</a></li>
+      <li><a href="{% url 'ubicacion_list' %}">Ubicaciones</a></li>
+      <li><a href="{% url 'dueno_list' %}">Dueños</a></li>
+      <li><a href="{% url 'objeto_list' %}">Objetos</a></li>
+      <li><a href="{% url 'backup_cajas:lista_cajas' %}">Cajas</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

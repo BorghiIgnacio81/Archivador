@@ -1,0 +1,28 @@
+{% extends 'inventario/base.html' %}
+{% load static %}
+
+{% block title %}{% if object %}Editar{% else %}Crear{% endif %} dueño{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventario/css/categorias.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="card form-card">
+    <h1>{% if object %}Editar{% else %}Crear{% endif %} dueño</h1>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        {{ form.nombre.label_tag }}
+        {{ form.nombre }}
+      </div>
+      <div class="form-row">
+        {{ form.identificacion.label_tag }}
+        {{ form.identificacion }}
+      </div>
+      <div class="form-row">
+        <button class="button" type="submit">Guardar</button>
+        <a class="button secondary" href="{% url 'dueno_list' %}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

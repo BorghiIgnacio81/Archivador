@@ -1,0 +1,33 @@
+{% extends 'inventario/base.html' %}
+{% load static %}
+
+{% block title %}Ubicaciones{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventario/css/categorias.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="card form-card">
+    <h1>Ubicaciones</h1>
+    <a class="button inline" href="{% url 'ubicacion_create' %}">Nueva ubicación</a>
+  </div>
+
+  <div class="card">
+    <ul class="categoria-list">
+      {% for u in ubicaciones %}
+        <li>
+          <div>
+            <strong>{{ u.nombre }}</strong>
+            <br><small>{{ u.descripcion|default:"(sin descripción)" }}</small>
+          </div>
+          <div class="actions">
+            <a class="button secondary" href="{% url 'ubicacion_update' u.pk %}">Editar</a>
+            <a class="button secondary" href="{% url 'ubicacion_delete' u.pk %}">Eliminar</a>
+          </div>
+        </li>
+      {% empty %}
+        <li>No hay ubicaciones.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

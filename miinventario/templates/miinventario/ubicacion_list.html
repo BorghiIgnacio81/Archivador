@@ -1,0 +1,16 @@
+{% extends 'miinventario/inicio.html' %}
+{% block content %}
+<h1>Ubicaciones</h1>
+<p><a href="/ubicaciones/crear/">Crear ubicación</a></p>
+<ul>
+  {% for u in ubicaciones %}
+    <li>
+      <a href="{% url 'ubicacion_detail' u.pk %}">{{ u.nombre }}</a>
+      - <a href="{% url 'ubicacion_update' u.pk %}">editar</a>
+      - <a href="{% url 'ubicacion_delete' u.pk %}">borrar</a>
+    </li>
+  {% empty %}
+    <li>No hay ubicaciones.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

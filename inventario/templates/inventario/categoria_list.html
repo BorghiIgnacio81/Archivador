@@ -1,0 +1,33 @@
+{% extends 'inventario/base.html' %}
+{% load static %}
+
+{% block title %}Categorías{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventario/css/categorias.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="card form-card">
+    <h1>Categorías</h1>
+    <a class="button inline" href="{% url 'categoria_create' %}">Nueva categoría</a>
+  </div>
+
+  <div class="card">
+    <ul class="categoria-list">
+      {% for c in categorias %}
+        <li>
+          <div>
+            <strong>{{ c.nombre }}</strong><br>
+            <small>{{ c.descripcion|default:"(sin descripción)" }}</small>
+          </div>
+          <div class="actions">
+            <a class="button secondary" href="{% url 'categoria_update' c.pk %}">Editar</a>
+            <a class="button secondary" href="{% url 'categoria_delete' c.pk %}">Eliminar</a>
+          </div>
+        </li>
+      {% empty %}
+        <li>No hay categorías creadas.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'inventario/base.html' %}
+{% load static %}
+
+{% block title %}Eliminar Caja{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventario/css/cajas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="card-title">
+                        Confirmar Eliminación
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        ¿Estás seguro de que deseas eliminar la caja <strong>"{{ caja.nombre }}"</strong>?
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <form method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">
+                            Sí, Eliminar
+                        </button>
+                    </form>
+                    <a href="{% url 'backup_cajas:lista_cajas' %}" class="btn btn-secondary ml-2">
+                        Cancelar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

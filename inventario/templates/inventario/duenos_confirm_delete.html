@@ -1,0 +1,11 @@
+{% extends 'inventario/base.html' %}
+{% block title %}Borrar Dueño{% endblock %}
+{% block content %}
+<h1>Confirmar borrado</h1>
+<p>¿Desea borrar al dueño "<strong>{{ object.nombre }}</strong>"?</p>
+<form method="post">{% csrf_token %}
+  <button type="submit">Sí, borrar</button>
+  <a href="{% url 'dueno_list' %}">Cancelar</a>
+</form>
+{% endblock %}
+{% endblock %}

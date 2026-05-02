@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Eliminar</title></head><body>
+<h1>Eliminar categoría</h1>
+<p>¿Eliminar "{{ object }}"?</p>
+<form method="post">{% csrf_token %}<button type="submit">Sí, eliminar</button></form>
+<a href="{% url 'categoria_list' %}">Cancelar</a>
+</body></html>

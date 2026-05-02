@@ -1,0 +1,18 @@
+{% extends 'inventario/base.html' %}
+{% load static %}
+
+{% block title %}Detalle Dueño{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventario/css/categorias.css' %}">
+{% endblock %}
+
+{% block content %}
+	<div class="card">
+		<h1>{{ dueno.nombre }}</h1>
+		{% if dueno.identificacion %}<p>ID: {{ dueno.identificacion }}</p>{% endif %}
+		<p>
+			<a class="button secondary" href="{% url 'dueno_update' dueno.pk %}">Editar</a>
+			<a class="button" href="{% url 'dueno_list' %}">Volver a la lista</a>
+		</p>
+	</div>
+{% endblock %}

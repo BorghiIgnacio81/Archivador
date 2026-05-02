@@ -1,0 +1,29 @@
+{% extends 'inventario/base.html' %}
+
+{% block title %}Eliminar Objeto - Archivador{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1>Eliminar Objeto</h1>
+    <a href="{% url 'objeto_list' %}" class="btn btn-secondary">Volver a la lista</a>
+</div>
+
+<div class="content-body">
+    <div class="alert alert-warning">
+        <h3>¿Estás seguro de que quieres eliminar este objeto?</h3>
+        <p><strong>{{ objeto.nombre }}</strong></p>
+        {% if objeto.descripcion %}
+            <p>{{ objeto.descripcion }}</p>
+        {% endif %}
+        <p><em>Esta acción no se puede deshacer.</em></p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'objeto_detail' objeto.pk %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

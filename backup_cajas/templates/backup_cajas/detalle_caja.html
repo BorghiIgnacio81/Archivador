@@ -1,0 +1,98 @@
+{% extends 'inventario/base.html' %}
+{% load static %}
+
+{% block title %}Detalle Caja{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventario/css/cajas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title">
+                        {{ caja.nombre }}
+                    </h3>
+                    <div>
+                        <a href="{% url 'backup_cajas:editar_caja' caja.pk %}" class="btn btn-warning">
+                            Editar
+                        </a>
+                        <a href="{% url 'backup_cajas:lista_cajas' %}" class="btn btn-secondary">
+                            Volver
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <th width="30%">Número:</th>
+                                    <td>{{ caja.numero }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Ubicación:</th>
+                                    <td>{{ caja.habitacion.nombre }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Casa:</th>
+                                    <td>{{ caja.habitacion.casa.nombre }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Creada:</th>
+                                    <td>{{ caja.fecha_creacion|date:"d/m/Y H:i" }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Descripción:</h5>
+                            <p>{{ caja.descripcion|default:"Sin descripción" }}</p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h4>
+                        Objetos en esta caja ({{ objetos.count }})
+                    </h4>
+                    
+                    {% if objetos %}
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                        <th>Cantidad</th>
+                                        <th>Categoría</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for objeto in objetos %}
+                                        <tr>
+                                            <td>{{ objeto.nombre }}</td>
+                                            <td>{{ objeto.descripcion|default:"Sin descripción" }}</td>
+                                            <td>{{ objeto.cantidad }}</td>
+                                            <td>{{ objeto.categoria.nombre }}</td>
+                                            <td>{{ objeto.estado }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <h5 class="text-muted">Esta caja está vacía</h5>
+                            <p class="text-muted">No hay objetos asignados a esta caja</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

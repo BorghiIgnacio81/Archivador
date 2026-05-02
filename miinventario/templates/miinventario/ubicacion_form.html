@@ -1,0 +1,9 @@
+{% extends 'miinventario/inicio.html' %}
+{% block content %}
+<h1>{% if object %}Editar{% else %}Crear{% endif %} ubicación</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Guardar</button>
+  <a href="{% url 'ubicacion_list' %}">Cancelar</a>
+</form>
+{% endblock %}
